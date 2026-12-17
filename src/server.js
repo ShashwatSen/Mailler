@@ -1,6 +1,9 @@
+
 import express from "express";
+
 import websiteRoutes from "./routes/website.routes.js";
 import formRoutes from "./routes/form.routes.js";
+import mailRoutes from "./routes/mail.routes.js";
 
 export default class Server {
   constructor() {
@@ -35,6 +38,7 @@ export default class Server {
 
     this.app.use("/v1/websites", websiteRoutes);
     this.app.use("/v1/forms", formRoutes);
+    this.app.use("/v1/mail", mailRoutes);
 
     this.app.use((req, res) => {
       res.status(404).json({

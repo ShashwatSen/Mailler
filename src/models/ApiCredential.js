@@ -8,11 +8,20 @@ const ApiCredentialSchema = new mongoose.Schema({
     unique: true,
     ref: "Website"
   },
-  publicKeyHash: { type: String, required: true },
-  secretKeyHash: { type: String, required: true },
-  createdAt: { 
-    type: Date, 
-    default: Date.now 
+  publicKeyHash: {
+    type: String,
+    required: true,
+    unique: true
+  },
+
+  secretKeyHash: {
+    type: String,
+    required: true,
+    unique: true
+  },
+  createdAt: {
+    type: Date,
+    default: Date.now
   },
 });
 
