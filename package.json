@@ -1,0 +1,36 @@
+{
+  "name": "dgst-mailler",
+  "version": "1.0.0",
+  "description": "dev genie softwares pvt ltd company licensed mailing system with api",
+  "keywords": [
+    "mail",
+    "js",
+    "javascript",
+    "express",
+    "api",
+    "website",
+    "webapp",
+    "php"
+  ],
+  "homepage": "https://github.com/ShashwatSen/Mailler#readme",
+  "bugs": {
+    "url": "https://github.com/ShashwatSen/Mailler/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ShashwatSen/Mailler.git"
+  },
+  "license": "Apache-2.0",
+  "author": "DevGenieSoftwares - ShashwatSen",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "node index.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "mongoose": "^9.13.6",
+    "pino": "^10.4.0",
+    "zod": "^4.6.7"
+  }
+}
