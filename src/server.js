@@ -1,6 +1,6 @@
-
 import express from "express";
 import websiteRoutes from "./routes/website.routes.js";
+import formRoutes from "./routes/form.routes.js";
 
 export default class Server {
   constructor() {
@@ -26,7 +26,6 @@ export default class Server {
   }
 
   configureRoutes() {
-    // Health check.
     this.app.get("/", (req, res) => {
       res.status(200).json({
         success: true,
@@ -34,10 +33,9 @@ export default class Server {
       });
     });
 
-    // Website management.
     this.app.use("/v1/websites", websiteRoutes);
+    this.app.use("/v1/forms", formRoutes);
 
-    // API 404 handler.
     this.app.use((req, res) => {
       res.status(404).json({
         success: false,
@@ -54,11 +52,23 @@ export default class Server {
         return next(err);
       }
 
-      res.status(err.status || 500).json({
+      if (err.code === 11000) {
+        return res.status(409).json({
+          success: false,
+          message: "A record with these details already exists."
+        });
+      }
+
+      if (err.name === "CastError") {
+        return res.status(400).json({
+          success: false,
+          message: "Invalid resource ID."
+        });
+      }
+
+      res.status(500).json({
         success: false,
-        message: err.status
-          ? err.message
-          : "Internal server error."
+        message: "Internal server error."
       });
     });
   }

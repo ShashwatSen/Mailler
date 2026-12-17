@@ -9,8 +9,6 @@ export default function Authenticate(req, res, next) {
     const providedKey = req.headers["x-admin-key"];
 
     if (!adminKey) {
-      console.error("ADMIN_API_KEY is not configured.");
-
       return res.status(500).json({
         success: false,
         message: "Server authentication is not configured."
