@@ -3,57 +3,57 @@ import mongoose from "mongoose";
 const FormSchema = new mongoose.Schema({
   _id: {
     type: String,
-    required: true
+    required: true,
   },
 
   websiteId: {
     type: String,
     required: true,
     ref: "Website",
-    index: true
+    index: true,
   },
 
   name: {
     type: String,
     required: true,
     trim: true,
-    maxlength: 100
+    maxlength: 100,
   },
 
   theme: {
     type: String,
     required: true,
     trim: true,
-    lowercase: true
+    lowercase: true,
   },
 
   fields: {
     type: [mongoose.Schema.Types.Mixed],
-    default: []
+    default: [],
   },
 
   recipientEmail: {
     type: String,
     required: true,
     trim: true,
-    lowercase: true
+    lowercase: true,
   },
 
   status: {
     type: String,
     enum: ["active", "inactive"],
-    default: "active"
+    default: "active",
   },
 
   createdAt: {
     type: Date,
-    default: Date.now
+    default: Date.now,
   },
 
   updatedAt: {
     type: Date,
-    default: Date.now
-  }
+    default: Date.now,
+  },
 });
 
 FormSchema.index({ websiteId: 1, createdAt: -1 });

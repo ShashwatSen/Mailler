@@ -1,19 +1,16 @@
-
 import crypto from "node:crypto";
 
 import ApiCredential from "../models/ApiCredential.js";
 import Website from "../models/Website.js";
 
-const hashKey = (key) =>
-  crypto.createHash("sha256").update(key).digest("hex");
+const hashKey = (key) => crypto.createHash("sha256").update(key).digest("hex");
 
 function safeCompare(a, b) {
   const first = Buffer.from(a, "hex");
   const second = Buffer.from(b, "hex");
 
   return (
-    first.length === second.length &&
-    crypto.timingSafeEqual(first, second)
+    first.length === second.length && crypto.timingSafeEqual(first, second)
   );
 }
 
@@ -27,15 +24,14 @@ export function authenticateSecretWebsite(req, res, next) {
 
 async function authenticateWebsite(req, res, next, keyType) {
   try {
-    const headerName =
-      keyType === "public" ? "x-api-key" : "x-api-secret";
+    const headerName = keyType === "public" ? "x-api-key" : "x-api-secret";
 
     const providedKey = req.headers[headerName];
 
     if (typeof providedKey !== "string" || !providedKey) {
       return res.status(401).json({
         success: false,
-        message: "Website API credentials are required."
+        message: "Website API credentials are required.",
       });
     }
 
@@ -44,24 +40,22 @@ async function authenticateWebsite(req, res, next, keyType) {
     const credential = await ApiCredential.findOne(
       keyType === "public"
         ? { publicKeyHash: keyHash }
-        : { secretKeyHash: keyHash }
+        : { secretKeyHash: keyHash },
     ).lean();
 
     if (!credential) {
       return res.status(403).json({
         success: false,
-        message: "Invalid website API credentials."
+        message: "Invalid website API credentials.",
       });
     }
 
-    const website = await Website.findById(
-      credential.websiteId
-    ).lean();
+    const website = await Website.findById(credential.websiteId).lean();
 
     if (!website || website.status !== "active") {
       return res.status(403).json({
         success: false,
-        message: "Website is inactive or unavailable."
+        message: "Website is inactive or unavailable.",
       });
     }
 

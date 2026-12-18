@@ -1,7 +1,6 @@
 import crypto from "node:crypto";
 
-const hashKey = (key) =>
-  crypto.createHash("sha256").update(key).digest();
+const hashKey = (key) => crypto.createHash("sha256").update(key).digest();
 
 export default function Authenticate(req, res, next) {
   try {
@@ -11,14 +10,14 @@ export default function Authenticate(req, res, next) {
     if (!adminKey) {
       return res.status(500).json({
         success: false,
-        message: "Server authentication is not configured."
+        message: "Server authentication is not configured.",
       });
     }
 
     if (typeof providedKey !== "string" || !providedKey) {
       return res.status(401).json({
         success: false,
-        message: "Administrator authentication required."
+        message: "Administrator authentication required.",
       });
     }
 
@@ -28,7 +27,7 @@ export default function Authenticate(req, res, next) {
     if (!crypto.timingSafeEqual(expectedHash, providedHash)) {
       return res.status(403).json({
         success: false,
-        message: "Invalid administrator credentials."
+        message: "Invalid administrator credentials.",
       });
     }
 

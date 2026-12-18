@@ -1,4 +1,3 @@
-
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function validateSubmission(fields, submittedData) {
@@ -12,7 +11,7 @@ export function validateSubmission(fields, submittedData) {
   ) {
     return {
       valid: false,
-      errors: ["Submission data must be a JSON object."]
+      errors: ["Submission data must be a JSON object."],
     };
   }
 
@@ -81,10 +80,7 @@ export function validateSubmission(fields, submittedData) {
       }
 
       case "select": {
-        if (
-          typeof value !== "string" ||
-          !field.options?.includes(value)
-        ) {
+        if (typeof value !== "string" || !field.options?.includes(value)) {
           errors.push(`${label} contains an invalid selection.`);
           break;
         }
@@ -111,6 +107,6 @@ export function validateSubmission(fields, submittedData) {
   return {
     valid: errors.length === 0,
     errors,
-    data: sanitizedData
+    data: sanitizedData,
   };
 }

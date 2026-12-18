@@ -1,4 +1,3 @@
-
 import express from "express";
 
 import websiteRoutes from "./routes/website.routes.js";
@@ -18,21 +17,25 @@ export default class Server {
   configureMiddleware() {
     this.app.disable("x-powered-by");
 
-    this.app.use(express.json({
-      limit: "100kb"
-    }));
+    this.app.use(
+      express.json({
+        limit: "100kb",
+      }),
+    );
 
-    this.app.use(express.urlencoded({
-      extended: false,
-      limit: "100kb"
-    }));
+    this.app.use(
+      express.urlencoded({
+        extended: false,
+        limit: "100kb",
+      }),
+    );
   }
 
   configureRoutes() {
     this.app.get("/", (req, res) => {
       res.status(200).json({
         success: true,
-        message: "Mailler API is running."
+        message: "Mailler API is running.",
       });
     });
 
@@ -43,7 +46,7 @@ export default class Server {
     this.app.use((req, res) => {
       res.status(404).json({
         success: false,
-        message: "API endpoint not found."
+        message: "API endpoint not found.",
       });
     });
   }
@@ -59,20 +62,20 @@ export default class Server {
       if (err.code === 11000) {
         return res.status(409).json({
           success: false,
-          message: "A record with these details already exists."
+          message: "A record with these details already exists.",
         });
       }
 
       if (err.name === "CastError") {
         return res.status(400).json({
           success: false,
-          message: "Invalid resource ID."
+          message: "Invalid resource ID.",
         });
       }
 
       res.status(500).json({
         success: false,
-        message: "Internal server error."
+        message: "Internal server error.",
       });
     });
   }

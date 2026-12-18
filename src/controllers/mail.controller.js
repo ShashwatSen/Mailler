@@ -1,4 +1,3 @@
-
 import crypto from "node:crypto";
 
 import Form from "../models/Form.js";
@@ -10,20 +9,19 @@ const generateSubmissionId = () =>
   `sub_${crypto.randomBytes(12).toString("hex")}`;
 
 class MailController {
-
   // GET /v1/public/forms/:formId
   static async getPublicForm(req, res, next) {
     try {
       const form = await Form.findOne({
         _id: req.params.formId,
         websiteId: req.website._id,
-        status: "active"
+        status: "active",
       }).lean();
 
       if (!form) {
         return res.status(404).json({
           success: false,
-          message: "Form not found or inactive."
+          message: "Form not found or inactive.",
         });
       }
 
@@ -37,17 +35,14 @@ class MailController {
           label: field.label,
           type: field.type,
           required: field.required ?? false,
-          ...(field.type === "select"
-            ? { options: field.options }
-            : {})
-        }))
+          ...(field.type === "select" ? { options: field.options } : {}),
+        })),
       };
 
       return res.status(200).json({
         success: true,
-        form: publicForm
+        form: publicForm,
       });
-
     } catch (error) {
       next(error);
     }
@@ -61,20 +56,20 @@ class MailController {
       if (typeof formId !== "string" || !formId.trim()) {
         return res.status(400).json({
           success: false,
-          message: "formId is required."
+          message: "formId is required.",
         });
       }
 
       const form = await Form.findOne({
         _id: formId.trim(),
         websiteId: req.website._id,
-        status: "active"
+        status: "active",
       }).lean();
 
       if (!form) {
         return res.status(404).json({
           success: false,
-          message: "Form not found or inactive."
+          message: "Form not found or inactive.",
         });
       }
 
@@ -84,7 +79,7 @@ class MailController {
         return res.status(400).json({
           success: false,
           message: "Invalid form submission.",
-          errors: validation.errors
+          errors: validation.errors,
         });
       }
 
@@ -93,7 +88,7 @@ class MailController {
         websiteId: req.website._id,
         formId: form._id,
         submissionData: validation.data,
-        deliveryStatus: "pending"
+        deliveryStatus: "pending",
       });
 
       return res.status(201).json({
@@ -103,10 +98,9 @@ class MailController {
           id: submission._id,
           formId: submission.formId,
           deliveryStatus: submission.deliveryStatus,
-          createdAt: submission.createdAt
-        }
+          createdAt: submission.createdAt,
+        },
       });
-
     } catch (error) {
       next(error);
     }

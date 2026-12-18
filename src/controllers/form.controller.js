@@ -1,19 +1,22 @@
 import crypto from "node:crypto";
 import Form from "../models/Form.js";
 import Website from "../models/Website.js";
-import { validateFormConfiguration, sanitizeFormInput } from "../services/form.service.js";
+import {
+  validateFormConfiguration,
+  sanitizeFormInput,
+} from "../services/form.service.js";
 
 const generateFormId = () => `form_${crypto.randomBytes(12).toString("hex")}`;
 
 class FormController {
-    // POST /v1/forms, should i just do this shit or optional posting. man ;-; what to do.
+  // POST /v1/forms, should i just do this shit or optional posting. man ;-; what to do.
   static async registerForm(req, res, next) {
     try {
       const { websiteId, name, theme, fields, recipientEmail } = req.body;
       if (typeof websiteId !== "string" || !websiteId.trim()) {
         return res.status(400).json({
           success: false,
-          message: "websiteId is required."
+          message: "websiteId is required.",
         });
       }
 
@@ -22,14 +25,14 @@ class FormController {
       if (!website) {
         return res.status(404).json({
           success: false,
-          message: "Website not found."
+          message: "Website not found.",
         });
       }
 
       if (website.status !== "active") {
         return res.status(403).json({
           success: false,
-          message: "Cannot register a form for an inactive website."
+          message: "Cannot register a form for an inactive website.",
         });
       }
 
@@ -37,7 +40,7 @@ class FormController {
         name,
         theme,
         fields,
-        recipientEmail
+        recipientEmail,
       };
 
       const validation = validateFormConfiguration(input);
@@ -46,7 +49,7 @@ class FormController {
         return res.status(400).json({
           success: false,
           message: "Invalid form configuration.",
-          errors: validation.errors
+          errors: validation.errors,
         });
       }
 
@@ -56,15 +59,14 @@ class FormController {
         _id: generateFormId(),
         websiteId: website._id,
         ...sanitized,
-        status: "active"
+        status: "active",
       });
 
       return res.status(201).json({
         success: true,
         message: "Form registered successfully.",
-        form
+        form,
       });
-
     } catch (error) {
       next(error);
     }
@@ -73,16 +75,13 @@ class FormController {
   // GET /v1/forms
   static async getForms(req, res, next) {
     try {
-      const forms = await Form.find()
-        .sort({ createdAt: -1 })
-        .lean();
+      const forms = await Form.find().sort({ createdAt: -1 }).lean();
 
       return res.status(200).json({
         success: true,
         count: forms.length,
-        forms
+        forms,
       });
-
     } catch (error) {
       next(error);
     }
@@ -96,15 +95,14 @@ class FormController {
       if (!form) {
         return res.status(404).json({
           success: false,
-          message: "Form not found."
+          message: "Form not found.",
         });
       }
 
       return res.status(200).json({
         success: true,
-        form
+        form,
       });
-
     } catch (error) {
       next(error);
     }
@@ -118,12 +116,12 @@ class FormController {
       if (!website) {
         return res.status(404).json({
           success: false,
-          message: "Website not found."
+          message: "Website not found.",
         });
       }
 
       const forms = await Form.find({
-        websiteId: website._id
+        websiteId: website._id,
       })
         .sort({ createdAt: -1 })
         .lean();
@@ -132,9 +130,8 @@ class FormController {
         success: true,
         websiteId: website._id,
         count: forms.length,
-        forms
+        forms,
       });
-
     } catch (error) {
       next(error);
     }
@@ -143,12 +140,7 @@ class FormController {
   // PATCH /v1/forms/:id
   static async updateForm(req, res, next) {
     try {
-      const allowedFields = [
-        "name",
-        "theme",
-        "fields",
-        "recipientEmail"
-      ];
+      const allowedFields = ["name", "theme", "fields", "recipientEmail"];
 
       const input = {};
 
@@ -161,19 +153,19 @@ class FormController {
       if (Object.keys(input).length === 0) {
         return res.status(400).json({
           success: false,
-          message: "No valid fields provided for update."
+          message: "No valid fields provided for update.",
         });
       }
 
       const validation = validateFormConfiguration(input, {
-        partial: true
+        partial: true,
       });
 
       if (!validation.valid) {
         return res.status(400).json({
           success: false,
           message: "Invalid form configuration.",
-          errors: validation.errors
+          errors: validation.errors,
         });
       }
 
@@ -184,23 +176,22 @@ class FormController {
         { $set: sanitized },
         {
           new: true,
-          runValidators: true
-        }
+          runValidators: true,
+        },
       );
 
       if (!form) {
         return res.status(404).json({
           success: false,
-          message: "Form not found."
+          message: "Form not found.",
         });
       }
 
       return res.status(200).json({
         success: true,
         message: "Form configuration updated successfully.",
-        form
+        form,
       });
-
     } catch (error) {
       next(error);
     }
@@ -213,21 +204,20 @@ class FormController {
       const form = await Form.findByIdAndUpdate(
         req.params.id,
         { $set: { status: "inactive" } },
-        { new: true }
+        { new: true },
       );
 
       if (!form) {
         return res.status(404).json({
           success: false,
-          message: "Form not found."
+          message: "Form not found.",
         });
       }
 
       return res.status(200).json({
         success: true,
-        message: "Form deactivated successfully."
+        message: "Form deactivated successfully.",
       });
-
     } catch (error) {
       next(error);
     }

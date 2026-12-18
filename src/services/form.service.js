@@ -1,4 +1,3 @@
-
 const ALLOWED_FIELD_TYPES = [
   "text",
   "email",
@@ -6,7 +5,7 @@ const ALLOWED_FIELD_TYPES = [
   "number",
   "textarea",
   "select",
-  "checkbox"
+  "checkbox",
 ];
 
 const THEME_PATTERN = /^[a-z][a-z0-9_-]{1,49}$/;
@@ -27,12 +26,9 @@ export function validateFormConfiguration(data, { partial = false } = {}) {
   }
 
   if (!partial || data.theme !== undefined) {
-    if (
-      typeof data.theme !== "string" ||
-      !THEME_PATTERN.test(data.theme)
-    ) {
+    if (typeof data.theme !== "string" || !THEME_PATTERN.test(data.theme)) {
       errors.push(
-        "Theme must be a valid slug, such as enquiry, contact or newsletter."
+        "Theme must be a valid slug, such as enquiry, contact or newsletter.",
       );
     }
   }
@@ -65,7 +61,7 @@ export function validateFormConfiguration(data, { partial = false } = {}) {
           !/^[a-zA-Z][a-zA-Z0-9_]{0,49}$/.test(field.name)
         ) {
           errors.push(
-            `${prefix}: name must start with a letter and contain only letters, numbers or underscores.`
+            `${prefix}: name must start with a letter and contain only letters, numbers or underscores.`,
           );
         } else if (names.has(field.name)) {
           errors.push(`${prefix}: field names must be unique.`);
@@ -83,7 +79,7 @@ export function validateFormConfiguration(data, { partial = false } = {}) {
 
         if (!ALLOWED_FIELD_TYPES.includes(field.type)) {
           errors.push(
-            `${prefix}: type must be one of ${ALLOWED_FIELD_TYPES.join(", ")}.`
+            `${prefix}: type must be one of ${ALLOWED_FIELD_TYPES.join(", ")}.`,
           );
         }
 
@@ -103,16 +99,16 @@ export function validateFormConfiguration(data, { partial = false } = {}) {
               (option) =>
                 typeof option === "string" &&
                 option.trim().length > 0 &&
-                option.length <= 100
+                option.length <= 100,
             )
           ) {
             errors.push(
-              `${prefix}: select fields require 1–50 valid string options.`
+              `${prefix}: select fields require 1–50 valid string options.`,
             );
           }
         } else if (field.options !== undefined) {
           errors.push(
-            `${prefix}: options are only supported for select fields.`
+            `${prefix}: options are only supported for select fields.`,
           );
         }
       });
@@ -121,7 +117,7 @@ export function validateFormConfiguration(data, { partial = false } = {}) {
 
   return {
     valid: errors.length === 0,
-    errors
+    errors,
   };
 }
 
@@ -148,7 +144,7 @@ export function sanitizeFormInput(data) {
       required: field.required ?? false,
       ...(field.type === "select"
         ? { options: field.options.map((option) => option.trim()) }
-        : {})
+        : {}),
     }));
   }
 

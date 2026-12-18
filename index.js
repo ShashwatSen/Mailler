@@ -8,7 +8,6 @@ async function Main() {
 
     const server = new Server();
     server.start();
-
   } catch (error) {
     console.error("Failed to start Mailler:", error);
     process.exit(1);

@@ -1,27 +1,30 @@
 import mongoose from "mongoose";
 
 const ApiCredentialSchema = new mongoose.Schema({
-  _id: { type: String, required: true },
+  _id: {
+    type: String,
+    required: true,
+  },
   websiteId: {
     type: String,
     required: true,
     unique: true,
-    ref: "Website"
+    ref: "Website",
   },
   publicKeyHash: {
     type: String,
     required: true,
-    unique: true
+    unique: true,
   },
 
   secretKeyHash: {
     type: String,
     required: true,
-    unique: true
+    unique: true,
   },
   createdAt: {
     type: Date,
-    default: Date.now
+    default: Date.now,
   },
 });
 
