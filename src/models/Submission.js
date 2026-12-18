@@ -1,45 +1,32 @@
-import mongoose from "mongoose";
+const mongoose = require("mongoose");
+const timestamps = require("mongoose-timestamp");
 
-const SubmissionSchema = new mongoose.Schema({
-  _id: {
-    type: String,
-    required: true,
-  },
-
+const submissionSchema = new mongoose.Schema({
   websiteId: {
-    type: String,
-    required: true,
+    type: mongoose.Schema.Types.ObjectId,
     ref: "Website",
-    index: true,
-  },
-
-  formId: {
-    type: String,
     required: true,
+  },
+  formId: {
+    type: mongoose.Schema.Types.ObjectId,
     ref: "Form",
-    index: true,
+    required: true,
   },
-
   submissionData: {
-    type: mongoose.Schema.Types.Mixed,
-    default: {},
+    type: Object,
+    required: true,
   },
-
   deliveryStatus: {
     type: String,
-    enum: ["pending", "queued", "sent", "failed"],
+    enum: ["pending", "sent", "failed"],
     default: "pending",
   },
-
-  createdAt: {
-    type: Date,
-    default: Date.now,
-  },
+  sentAt: Date,
+  failedAt: Date,
+  error: String,
+  errorMessage: String,
 });
 
-SubmissionSchema.index({ formId: 1, createdAt: -1 });
-SubmissionSchema.index({ deliveryStatus: 1, createdAt: 1 });
+submissionSchema.plugin(timestamps);
 
-const Submission = mongoose.model("Submission", SubmissionSchema);
-
-export default Submission;
+module.exports = mongoose.model("Submission", submissionSchema);

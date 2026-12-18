@@ -5,15 +5,6 @@ import Website from "../models/Website.js";
 
 const hashKey = (key) => crypto.createHash("sha256").update(key).digest("hex");
 
-function safeCompare(a, b) {
-  const first = Buffer.from(a, "hex");
-  const second = Buffer.from(b, "hex");
-
-  return (
-    first.length === second.length && crypto.timingSafeEqual(first, second)
-  );
-}
-
 export function authenticatePublicWebsite(req, res, next) {
   return authenticateWebsite(req, res, next, "public");
 }
@@ -26,16 +17,17 @@ async function authenticateWebsite(req, res, next, keyType) {
   try {
     const headerName = keyType === "public" ? "x-api-key" : "x-api-secret";
 
-    const providedKey = req.headers[headerName];
-
-    if (typeof providedKey !== "string" || !providedKey) {
+    if (
+      typeof req.headers[headerName] !== "string" ||
+      !req.headers[headerName]
+    ) {
       return res.status(401).json({
         success: false,
         message: "Website API credentials are required.",
       });
     }
 
-    const keyHash = hashKey(providedKey);
+    const keyHash = hashKey(req.headers[headerName]);
 
     const credential = await ApiCredential.findOne(
       keyType === "public"

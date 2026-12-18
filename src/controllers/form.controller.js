@@ -9,7 +9,7 @@ import {
 const generateFormId = () => `form_${crypto.randomBytes(12).toString("hex")}`;
 
 class FormController {
-  // POST /v1/forms, should i just do this shit or optional posting. man ;-; what to do.
+  // POST /v1/forms
   static async registerForm(req, res, next) {
     try {
       const { websiteId, name, theme, fields, recipientEmail } = req.body;
@@ -198,7 +198,6 @@ class FormController {
   }
 
   // DELETE /v1/forms/:id
-  // Soft delete: preserves existing submissions and history.
   static async deleteForm(req, res, next) {
     try {
       const form = await Form.findByIdAndUpdate(

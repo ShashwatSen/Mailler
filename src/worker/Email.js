@@ -1,18 +1,15 @@
 import { sendThroughGateway } from "../services/mail/gateway.client.js";
+import Form from "../models/Form.js";
+import Submission from "../models/Submission.js";
 
-const result = await sendThroughGateway({
-  submissionId: submission._id.toString(),
-  to: form.recipientEmail,
-  replyTo: submission.submissionData.email,
-  subject: `New ${form.theme} submission`,
-  text: `
-New submission received.
-
-Website: ${form.websiteId}
-Name: ${submission.submissionData.name || "Not provided"}
-Email: ${submission.submissionData.email || "Not provided"}
-
-Message:
-${submission.submissionData.enquiry || "Not provided"}
-    `,
+export const result = await sendThroughGateway({
+  submissionId: Submission._id.toString(),
+  to: Form.recipientEmail,
+  replyTo: Submission.submissionData.email,
+  subject: `New ${Form.theme} Submission`,
+  text: `New Submission received.
+  Website: ${Form.websiteId}
+  Name: ${Submission.submissionData.name || "Not provided"}
+  Email: ${Submission.submissionData.email || "Not provided"}
+  Message: ${Submission.submissionData.enquiry || "Not provided"}`,
 });
